@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Схема данных и SQL-файлы — PostgreSQL</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="assets/docs.css"></head>
+<body><header><h1>Схема данных и SQL-файлы</h1><p>Документация PostgreSQL</p></header>
+<nav><a href="../index.html">Главная сайта</a> | <a href="index.html">Содержание документации</a> | <a href="installation.html">Установка и подключение</a> | <a href="data-types.html">Типы данных</a> | <a href="select.html">Получение данных: SELECT</a> | <a href="insert.html">Добавление данных: INSERT</a> | <a href="update-delete.html">Изменение и удаление данных</a> | <a href="join.html">Объединение таблиц: JOIN</a> | <a href="indexes.html">Индексы</a> | <a href="transactions.html">Транзакции</a> | <a href="triggers.html">Триггеры</a> | <a href="schema.html" aria-current="page">Схема данных и SQL-файлы</a></nav>
+<main><p>Таблица products хранит товары, order_items — позиции заказов. Один товар может встречаться во многих позициях. Внешний ключ обеспечивает ссылочную целостность.</p><h2>Пример SQL</h2><pre><code><span class="kw">CREATE</span> <span class="kw">TABLE</span> order_items (
+    id <span class="kw">INTEGER</span> <span class="kw">GENERATED ALWAYS AS IDENTITY</span> <span class="kw">PRIMARY KEY</span>,
+    product_id <span class="kw">INTEGER</span> <span class="kw">NOT NULL</span> <span class="kw">REFERENCES</span> products(id),
+    quantity <span class="kw">INTEGER</span> <span class="kw">NOT NULL</span> <span class="kw">CHECK</span> (quantity &gt; 0)
+);</code></pre><p class="note">SQL-файл содержит создание обеих таблиц и примеры заполнения. Запускайте его в новой учебной базе.</p><h2>ER-диаграмма</h2><img src="assets/diagram.svg" alt="Связь таблиц products и order_items"><p><a href="assets/example.sql" download>Скачать SQL-файл с учебной схемой</a></p><p><a href="../index.html">← Вернуться на главную</a></p></main><footer>Учебный проект по исследованию CDN</footer></body></html>

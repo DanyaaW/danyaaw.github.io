@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Объединение таблиц: JOIN — PostgreSQL</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="assets/docs.css"></head>
+<body><header><h1>Объединение таблиц: JOIN</h1><p>Документация PostgreSQL</p></header>
+<nav><a href="../index.html">Главная сайта</a> | <a href="index.html">Содержание документации</a> | <a href="installation.html">Установка и подключение</a> | <a href="data-types.html">Типы данных</a> | <a href="select.html">Получение данных: SELECT</a> | <a href="insert.html">Добавление данных: INSERT</a> | <a href="update-delete.html">Изменение и удаление данных</a> | <a href="join.html" aria-current="page">Объединение таблиц: JOIN</a> | <a href="indexes.html">Индексы</a> | <a href="transactions.html">Транзакции</a> | <a href="triggers.html">Триггеры</a> | <a href="schema.html">Схема данных и SQL-файлы</a></nav>
+<main><p>INNER JOIN возвращает строки, для которых найдено соответствие в обеих таблицах. LEFT JOIN сохраняет также строки левой таблицы, даже если соответствия нет.</p><h2>Пример SQL</h2><pre><code><span class="kw">SELECT</span> p.name, o.quantity
+<span class="kw">FROM</span> products <span class="kw">AS</span> p
+<span class="kw">INNER JOIN</span> order_items <span class="kw">AS</span> o <span class="kw">ON</span> o.product_id = p.id;</code></pre><p class="note">Связь между таблицами строится по внешнему ключу product_id. Схема приведена в отдельном разделе.</p><p><a href="../index.html">← Вернуться на главную</a></p></main><footer>Учебный проект по исследованию CDN</footer></body></html>

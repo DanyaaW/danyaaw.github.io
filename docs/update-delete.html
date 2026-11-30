@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Изменение и удаление данных — PostgreSQL</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="assets/docs.css"></head>
+<body><header><h1>Изменение и удаление данных</h1><p>Документация PostgreSQL</p></header>
+<nav><a href="../index.html">Главная сайта</a> | <a href="index.html">Содержание документации</a> | <a href="installation.html">Установка и подключение</a> | <a href="data-types.html">Типы данных</a> | <a href="select.html">Получение данных: SELECT</a> | <a href="insert.html">Добавление данных: INSERT</a> | <a href="update-delete.html" aria-current="page">Изменение и удаление данных</a> | <a href="join.html">Объединение таблиц: JOIN</a> | <a href="indexes.html">Индексы</a> | <a href="transactions.html">Транзакции</a> | <a href="triggers.html">Триггеры</a> | <a href="schema.html">Схема данных и SQL-файлы</a></nav>
+<main><p>UPDATE изменяет значения существующих строк, DELETE удаляет строки. Условие WHERE определяет, к каким записям применяется операция.</p><h2>Пример SQL</h2><pre><code><span class="kw">BEGIN</span>;
+<span class="kw">UPDATE</span> products <span class="kw">SET</span> price = 2200 <span class="kw">WHERE</span> id = 1;
+<span class="kw">DELETE FROM</span> products <span class="kw">WHERE</span> id = 2;
+<span class="kw">ROLLBACK</span>;</code></pre><p class="note">Без WHERE изменение или удаление затронет все строки. Здесь ROLLBACK отменяет изменения после демонстрации.</p><p><a href="../index.html">← Вернуться на главную</a></p></main><footer>Учебный проект по исследованию CDN</footer></body></html>

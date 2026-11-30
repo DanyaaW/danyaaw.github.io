@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Транзакции — PostgreSQL</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="assets/docs.css"></head>
+<body><header><h1>Транзакции</h1><p>Документация PostgreSQL</p></header>
+<nav><a href="../index.html">Главная сайта</a> | <a href="index.html">Содержание документации</a> | <a href="installation.html">Установка и подключение</a> | <a href="data-types.html">Типы данных</a> | <a href="select.html">Получение данных: SELECT</a> | <a href="insert.html">Добавление данных: INSERT</a> | <a href="update-delete.html">Изменение и удаление данных</a> | <a href="join.html">Объединение таблиц: JOIN</a> | <a href="indexes.html">Индексы</a> | <a href="transactions.html" aria-current="page">Транзакции</a> | <a href="triggers.html">Триггеры</a> | <a href="schema.html">Схема данных и SQL-файлы</a></nav>
+<main><p>Транзакция объединяет операции в логическую единицу. BEGIN открывает транзакцию, COMMIT подтверждает её, ROLLBACK отменяет изменения.</p><h2>Пример SQL</h2><pre><code><span class="kw">BEGIN</span>;
+<span class="kw">UPDATE</span> products <span class="kw">SET</span> price = price + 100 <span class="kw">WHERE</span> id = 1;
+<span class="kw">COMMIT</span>;</code></pre><p class="note">Атомарность означает, что изменения транзакции применяются вместе или отменяются.</p><p><a href="../index.html">← Вернуться на главную</a></p></main><footer>Учебный проект по исследованию CDN</footer></body></html>
